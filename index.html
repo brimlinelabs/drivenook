@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveNook — Save web pages & PDFs to Google Drive</title>
+<meta name="description" content="DriveNook saves any web page or Gmail thread to your Google Drive as PDF, Markdown or PNG, into the folder you choose. Works in Chrome, Brave and Edge. Privacy-first: only sees files it creates.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#0f172a; --mut:#475569; --acc:#3B5BDB; --navy:#1e2a6b; --amber:#FFB547; --line:#e2e8f5; --bg:#f6f8fe; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--acc); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; }
+  header .name { font-weight: 800; font-size: 22px; flex: 1; }
+  header nav a { margin-left: 20px; text-decoration: none; color: var(--mut); font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 48px 0 64px; }
+  h1 { font-size: 52px; line-height: 1.06; letter-spacing: -.03em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--acc); }
+  .lead { font-size: 20px; color: var(--mut); margin: 0 0 28px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: var(--acc); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+  .btn.soon { opacity: .85; }
+  .shot { width: 100%; border-radius: 18px; box-shadow: 0 24px 60px rgba(20,30,80,.18); border: 1px solid var(--line); display: block; }
+  section { padding: 56px 0; }
+  h2 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: var(--mut); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; }
+  .price ul { padding-left: 20px; color: var(--mut); }
+  .tag { display: inline-block; background: #eef2ff; color: var(--acc); font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  footer { padding: 40px 0 56px; color: var(--mut); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .hero, .two, .grid, .price { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.svg" width="36" height="36" alt="DriveNook logo">
+    <div class="name">DriveNook</div>
+    <nav><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy Policy</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Save any web page <em>straight to Drive</em></h1>
+      <p class="lead">DriveNook saves the page you are reading — or an open Gmail thread — to your Google Drive as PDF, Markdown or PNG, into the folder you choose. Works in Chrome, Brave and Edge.</p>
+      <div class="cta">
+        <!-- Edge Add-ons link stays "#" until the Edge listing is published -->
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh" data-store="chrome">Add to Chrome / Brave</a>
+        <a class="btn ghost soon" href="#" data-store="edge">Get it for Microsoft Edge</a>
+      </div>
+    </div>
+    <img class="shot" src="hero.png" width="1280" height="800" alt="DriveNook popup saving a web page as PDF into a Google Drive folder">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything lands in the right folder</h2>
+    <div class="grid">
+      <div class="card"><h3>PDF, Markdown or PNG</h3><p>Clean article PDFs with headings, lists and links, Markdown for notes and AI tools, or a PNG screenshot of the visible page.</p></div>
+      <div class="card"><h3>Site → folder rules</h3><p>Write rules like <code>github.com -&gt; Dev/Docs</code> once, and every page from that site is filed automatically.</p></div>
+      <div class="card"><h3>Your file names</h3><p>Templates such as <code>{date}-{title}</code> keep saved files sorted and easy to find.</p></div>
+      <div class="card"><h3>Gmail threads</h3><p>Save an open conversation with subject, senders, dates, text and attachment names.</p></div>
+      <div class="card"><h3>Chrome, Brave &amp; Edge</h3><p>Standard web sign-in, so connecting Google Drive works in Brave and Edge too.</p></div>
+      <div class="card"><h3>Keyboard &amp; right-click</h3><p>Press <code>Alt+Shift+S</code> or use the right-click menu to save without opening the popup.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <img class="shot" src="rules.png" width="1280" height="800" alt="Folder rules and file-name template in DriveNook">
+    <div>
+      <h2>Rules you set once</h2>
+      <p style="color:var(--mut)">Research papers, articles, docs and emails each go to their own folder inside <b>DriveNook/</b> in your Drive. You can still pick a folder manually before saving.</p>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap two">
+    <div>
+      <h2>Private by design</h2>
+      <p style="color:var(--mut)">DriveNook asks only for Google's <code>drive.file</code> permission, so it can access only the files and folders it creates — not the rest of your Drive. Pages go directly from your browser to your Google Drive. No DriveNook servers, no analytics, no ads, no tracking.</p>
+      <p><a href="privacy.html">Read the Privacy Policy →</a></p>
+    </div>
+    <img class="shot" src="privacy-browsers.png" width="1280" height="800" alt="DriveNook works in Chrome, Brave and Edge and is private by design">
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <div class="price">
+      <div class="card"><span class="tag">Free</span><h3 style="margin-top:10px">$0</h3><ul><li>10 saves per day</li><li>PDF, Markdown and PNG</li><li>Folder rules and file-name templates</li></ul></div>
+      <div class="card"><span class="tag">Pro</span><h3 style="margin-top:10px">Unlimited saves</h3><ul><li>Everything in Free</li><li>No daily limit</li><li>Activate with a license key in Settings</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>DriveNook by Brimline Labs</p>
+    <p><a href="privacy.html">Privacy Policy</a> · Contact: <a href="mailto:brimlinelabs@gmail.com">brimlinelabs@gmail.com</a></p>
+    <p>DriveNook is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Drive and Gmail are trademarks of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>
