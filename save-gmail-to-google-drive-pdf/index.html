@@ -1,1 +1,281 @@
-placeholder
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Gmail Threads to Google Drive as PDF in One Click</title>
+<meta name="description" content="Export a whole Gmail thread to Google Drive as a clean PDF or Markdown in one click. UTF-8 and Cyrillic support, embedded images, folder rules and templates.">
+<link rel="canonical" href="https://brimlinelabs.github.io/drivenook/save-gmail-to-google-drive-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DriveNook">
+<meta property="og:title" content="Save Gmail Threads to Google Drive as PDF in One Click">
+<meta property="og:description" content="Export a whole Gmail thread to Google Drive as a clean PDF or Markdown in one click. UTF-8 and Cyrillic support, embedded images, folder rules and templates.">
+<meta property="og:url" content="https://brimlinelabs.github.io/drivenook/save-gmail-to-google-drive-pdf/">
+<meta property="og:image" content="https://brimlinelabs.github.io/drivenook/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Save Gmail Threads to Google Drive as PDF in One Click">
+<meta name="twitter:description" content="Export a whole Gmail thread to Google Drive as a clean PDF or Markdown in one click. UTF-8 and Cyrillic support, embedded images, folder rules and templates.">
+<meta name="twitter:image" content="https://brimlinelabs.github.io/drivenook/hero.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#0f172a; --mut:#475569; --acc:#3B5BDB; --navy:#1e2a6b; --amber:#FFB547; --line:#e2e8f5; --bg:#f6f8fe; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--acc); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; }
+  header .name { font-weight: 800; font-size: 22px; flex: 1; }
+  header .name a { color: var(--ink); text-decoration: none; }
+  header nav a { margin-left: 20px; text-decoration: none; color: var(--mut); font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+  h1 { font-size: 48px; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--acc); }
+  .lead { font-size: 20px; color: var(--mut); margin: 0 0 28px; }
+  .crumbs { font-size: 14px; color: var(--mut); margin: 8px 0 0; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: var(--acc); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+  .note { font-size: 14px; color: var(--mut); margin: 12px 0 0; }
+  .shot { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(20,30,80,.18); border: 1px solid var(--line); display: block; }
+  section { padding: 56px 0; }
+  h2 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: var(--mut); }
+  .card a.more { display: inline-block; margin-top: 12px; font-weight: 600; text-decoration: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; }
+  .price ul { padding-left: 20px; color: var(--mut); }
+  .tag { display: inline-block; background: #eef2ff; color: var(--acc); font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  code { background: #eef2ff; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  .prose { max-width: 820px; }
+  .prose p, .prose li { color: var(--mut); }
+  .prose strong { color: var(--ink); }
+  .steps { padding-left: 22px; }
+  .steps li { margin-bottom: 10px; }
+  .tablewrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; }
+  table.cmp th, table.cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.cmp th { background: #eef2ff; color: var(--navy); font-size: 16px; }
+  table.cmp td:first-child { font-weight: 700; width: 22%; }
+  table.cmp td { color: var(--mut); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq details p { color: var(--mut); margin: 10px 0 0; }
+  pre.rules { background: #0f172a; color: #e2e8f5; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
+  footer { padding: 40px 0 56px; color: var(--mut); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .hero, .two, .grid, .price { grid-template-columns: 1fr; } h1 { font-size: 38px; } header nav a { margin-left: 12px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DriveNook",
+      "alternateName": "DriveNook — Save Gmail to Google Drive as PDF",
+      "description": "Export a whole Gmail thread to Google Drive as a clean PDF or Markdown in one click. UTF-8 and Cyrillic support, embedded images, folder rules and templates.",
+      "url": "https://brimlinelabs.github.io/drivenook/save-gmail-to-google-drive-pdf/",
+      "downloadUrl": "https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh",
+      "installUrl": "https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Brave",
+      "image": "https://brimlinelabs.github.io/drivenook/icon512.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Brimline Labs",
+        "email": "brimlinelabs@gmail.com"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "10 saves per day, all formats"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "15",
+          "priceCurrency": "USD",
+          "url": "https://brimline.gumroad.com/l/drivenook-pro",
+          "description": "Unlimited saves per day, billed yearly"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I save a whole Gmail thread, not just one email?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open the conversation in Gmail and save it with DriveNook. Every expanded message in the thread goes into one PDF or Markdown file, with the subject, senders, dates and attachment names."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DriveNook read my other emails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DriveNook reads only the conversation currently open on your screen, from the page itself. It doesn't use the Gmail API and doesn't access any other emails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Cyrillic or other non-English text show correctly in the PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DriveNook's PDFs use embedded Unicode fonts, so Cyrillic, Kazakh and other non-Latin text stays readable and searchable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are images in the email included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Images in the message are embedded in the PDF where they can be loaded. If an image can't be loaded, a short caption such as [Image: description] is kept in its place, and the save still completes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are attachments saved too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Attachment names are listed in the saved file. The attachment files themselves are not downloaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can different emails go to different folders?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can pick a folder before each save, or set a default rule for Gmail such as mail.google.com -> Receipts. To sort individual emails by sender or topic, choose the folder manually before saving."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../icon.svg" width="36" height="36" alt="DriveNook logo"></a>
+    <div class="name"><a href="../">DriveNook</a></div>
+    <nav><a href="../">Home</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="../privacy.html">Privacy Policy</a></nav>
+  </header>
+  <p class="crumbs"><a href="../">Home</a> › Guides › Save Gmail to Google Drive as PDF</p>
+
+  <div class="hero">
+    <div>
+      <h1>Save a Gmail thread <em>to Google Drive as PDF</em></h1>
+      <p class="lead">Open a conversation in Gmail, click DriveNook, and the whole thread is saved to your Google Drive as a clean PDF or Markdown file. One click, no printing to PDF, no downloading and re-uploading.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh" data-store="chrome">Add to Chrome / Brave — Free</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="note">Free plan: 10 saves per day, all formats included. Microsoft Edge version coming soon.</p>
+    </div>
+    <img class="shot" src="../hero.png" width="1280" height="800" alt="DriveNook popup with PDF, Markdown and Screenshot formats and a Google Drive folder picker">
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Open the thread</h3><p>Open the Gmail conversation you want to keep. If some messages are collapsed, expand them so their full text is included.</p></div>
+      <div class="card"><h3>2. Choose format and folder</h3><p>Click the DriveNook icon and pick PDF or Markdown. The folder is chosen automatically by your rules, or you can pick one yourself.</p></div>
+      <div class="card"><h3>3. Click Save</h3><p>DriveNook builds the file in your browser and uploads it straight to your Google Drive. You get a link to the saved file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What ends up in the file</h2>
+    <div class="grid">
+      <div class="card"><h3>The whole conversation</h3><p>The subject, and for each message the sender, date, recipients and message text, in order.</p></div>
+      <div class="card"><h3>Clean PDF with images</h3><p>A readable layout without Gmail's sidebars and buttons. Images in the email are embedded in the PDF when they can be loaded.</p></div>
+      <div class="card"><h3>Full UTF-8 support</h3><p>Embedded Unicode fonts keep Cyrillic, Kazakh and other non-Latin text readable and searchable in the PDF.</p></div>
+      <div class="card"><h3>Markdown for notes</h3><p>Prefer plain text? Save the thread as Markdown with a heading per message, ready for Obsidian, Notion or any notes app.</p></div>
+      <div class="card"><h3>Attachment names</h3><p>Each message lists the names of its attachments, so you know what was sent with it.</p></div>
+      <div class="card"><h3>Quoted text removed</h3><p>Repeated quoted replies are stripped, so the thread reads once, top to bottom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>File emails in the right folder automatically</h2>
+      <p>DriveNook keeps saved files inside a <b>DriveNook/</b> folder in your Drive. Add simple rules, one per line, and pages and emails from a site go to the folder you choose:</p>
+      <pre class="rules">mail.google.com -&gt; Receipts
+github.com -&gt; Dev/Docs
+*.medium.com -&gt; Reading</pre>
+      <p>File names follow your template. With the default <code>{date}-{title}</code>, a thread called “Invoice for November” saved on December 21 becomes <code>2026-12-21-Invoice for November.pdf</code>. You can also use <code>{time}</code>, <code>{domain}</code> and other placeholders, or edit the name before saving.</p>
+    </div>
+    <img class="shot" src="../rules.png" width="1280" height="800" alt="Folder rules and file-name template in DriveNook settings">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Private by design</h2>
+    <div class="grid">
+      <div class="card"><h3>Only the open thread</h3><p>DriveNook reads the conversation on your screen from the page itself. No Gmail API, no access to other emails.</p></div>
+      <div class="card"><h3>Only files it creates</h3><p>With Google's <code>drive.file</code> permission, DriveNook can access only the files and folders it creates in your Drive.</p></div>
+      <div class="card"><h3>No third-party servers</h3><p>The email goes directly from your browser to your Google Drive. No analytics, no ads, no tracking.</p></div>
+    </div>
+    <p style="margin-top:20px"><a href="../privacy.html">Read the Privacy Policy →</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <div class="price">
+      <div class="card"><span class="tag">Free</span><h3 style="margin-top:10px">$0</h3><ul><li>10 saves per day</li><li>PDF, Markdown and PNG</li><li>Folder rules and file-name templates</li></ul></div>
+      <div class="card"><span class="tag">Pro</span><h3 style="margin-top:10px">$15 <span style="font-size:15px;font-weight:500;color:var(--mut)">/ year</span></h3><ul><li>Unlimited saves per day</li><li>All formats: PDF, Markdown and PNG</li><li>Everything in Free, plus all future updates</li><li>Cancel anytime</li><li>Activate with your license key in Settings</li></ul><p style="margin-top:16px"><a class="btn primary" href="https://brimline.gumroad.com/l/drivenook-pro" target="_blank" rel="noopener">Get Pro</a></p><p style="margin-top:10px;font-size:13px;color:var(--mut)">Secure checkout via Gumroad.</p></div>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap prose">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Can I save a whole Gmail thread, not just one email?</summary><p>Yes. Open the conversation in Gmail and save it with DriveNook. Every expanded message in the thread goes into one PDF or Markdown file, with the subject, senders, dates and attachment names.</p></details>
+      <details><summary>Does DriveNook read my other emails?</summary><p>No. DriveNook reads only the conversation currently open on your screen, from the page itself. It doesn't use the Gmail API and doesn't access any other emails.</p></details>
+      <details><summary>Will Cyrillic or other non-English text show correctly in the PDF?</summary><p>Yes. DriveNook's PDFs use embedded Unicode fonts, so Cyrillic, Kazakh and other non-Latin text stays readable and searchable.</p></details>
+      <details><summary>Are images in the email included?</summary><p>Images in the message are embedded in the PDF where they can be loaded. If an image can't be loaded, a short caption such as [Image: description] is kept in its place, and the save still completes.</p></details>
+      <details><summary>Are attachments saved too?</summary><p>Attachment names are listed in the saved file. The attachment files themselves are not downloaded.</p></details>
+      <details><summary>Can different emails go to different folders?</summary><p>You can pick a folder before each save, or set a default rule for Gmail such as <code>mail.google.com -&gt; Receipts</code>. To sort individual emails by sender or topic, choose the folder manually before saving.</p></details>
+    </div>
+  </div>
+</section>
+<section id="guides">
+  <div class="wrap">
+    <h2>More guides</h2>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><h3>Save to Google Drive alternative for Brave</h3><p>Why Google's own Save to Google Drive struggles in Brave, and how DriveNook connects instead.</p><a class="more" href="../save-to-google-drive-alternative-brave/">Read the guide →</a></div>
+      <div class="card"><h3>Save web pages as Markdown to Google Drive</h3><p>Clip articles as Markdown, reader-clean PDF or a full-page PNG, filed by site automatically.</p><a class="more" href="../save-webpage-as-markdown-google-drive/">Read the guide →</a></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>DriveNook by Brimline Labs</p>
+    <p><a href="../">Home</a> · <a href="../privacy.html">Privacy Policy</a> · Contact: <a href="mailto:brimlinelabs@gmail.com">brimlinelabs@gmail.com</a></p>
+    <p>Guides: <a href="../save-to-google-drive-alternative-brave/">Save to Google Drive alternative for Brave</a> · <a href="../save-webpage-as-markdown-google-drive/">Save web pages as Markdown to Google Drive</a></p>
+    <p>DriveNook is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Drive, Gmail and Chrome are trademarks of Google LLC. Brave is a trademark of Brave Software, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
