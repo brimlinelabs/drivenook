@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brimlinelabs.github.io/drivenook/sitemap.xml
