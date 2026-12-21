@@ -1,1 +1,289 @@
-placeholder
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save to Google Drive Alternative for Brave Browser | DriveNook</title>
+<meta name="description" content="Save to Google Drive won't sign in on Brave? DriveNook works in Brave and Chrome out of the box, asks only for drive.file access and uses no outside servers.">
+<link rel="canonical" href="https://brimlinelabs.github.io/drivenook/save-to-google-drive-alternative-brave/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DriveNook">
+<meta property="og:title" content="Save to Google Drive Alternative for Brave Browser | DriveNook">
+<meta property="og:description" content="Save to Google Drive won't sign in on Brave? DriveNook works in Brave and Chrome out of the box, asks only for drive.file access and uses no outside servers.">
+<meta property="og:url" content="https://brimlinelabs.github.io/drivenook/save-to-google-drive-alternative-brave/">
+<meta property="og:image" content="https://brimlinelabs.github.io/drivenook/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Save to Google Drive Alternative for Brave Browser | DriveNook">
+<meta name="twitter:description" content="Save to Google Drive won't sign in on Brave? DriveNook works in Brave and Chrome out of the box, asks only for drive.file access and uses no outside servers.">
+<meta name="twitter:image" content="https://brimlinelabs.github.io/drivenook/hero.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#0f172a; --mut:#475569; --acc:#3B5BDB; --navy:#1e2a6b; --amber:#FFB547; --line:#e2e8f5; --bg:#f6f8fe; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--acc); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; }
+  header .name { font-weight: 800; font-size: 22px; flex: 1; }
+  header .name a { color: var(--ink); text-decoration: none; }
+  header nav a { margin-left: 20px; text-decoration: none; color: var(--mut); font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+  h1 { font-size: 48px; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--acc); }
+  .lead { font-size: 20px; color: var(--mut); margin: 0 0 28px; }
+  .crumbs { font-size: 14px; color: var(--mut); margin: 8px 0 0; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: var(--acc); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+  .note { font-size: 14px; color: var(--mut); margin: 12px 0 0; }
+  .shot { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(20,30,80,.18); border: 1px solid var(--line); display: block; }
+  section { padding: 56px 0; }
+  h2 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: var(--mut); }
+  .card a.more { display: inline-block; margin-top: 12px; font-weight: 600; text-decoration: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; }
+  .price ul { padding-left: 20px; color: var(--mut); }
+  .tag { display: inline-block; background: #eef2ff; color: var(--acc); font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  code { background: #eef2ff; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  .prose { max-width: 820px; }
+  .prose p, .prose li { color: var(--mut); }
+  .prose strong { color: var(--ink); }
+  .steps { padding-left: 22px; }
+  .steps li { margin-bottom: 10px; }
+  .tablewrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; }
+  table.cmp th, table.cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.cmp th { background: #eef2ff; color: var(--navy); font-size: 16px; }
+  table.cmp td:first-child { font-weight: 700; width: 22%; }
+  table.cmp td { color: var(--mut); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq details p { color: var(--mut); margin: 10px 0 0; }
+  pre.rules { background: #0f172a; color: #e2e8f5; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
+  footer { padding: 40px 0 56px; color: var(--mut); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .hero, .two, .grid, .price { grid-template-columns: 1fr; } h1 { font-size: 38px; } header nav a { margin-left: 12px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DriveNook",
+      "alternateName": "DriveNook — Save to Google Drive alternative for Brave",
+      "description": "Save to Google Drive won't sign in on Brave? DriveNook works in Brave and Chrome out of the box, asks only for drive.file access and uses no outside servers.",
+      "url": "https://brimlinelabs.github.io/drivenook/save-to-google-drive-alternative-brave/",
+      "downloadUrl": "https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh",
+      "installUrl": "https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Brave",
+      "image": "https://brimlinelabs.github.io/drivenook/icon512.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Brimline Labs",
+        "email": "brimlinelabs@gmail.com"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "10 saves per day, all formats"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "15",
+          "priceCurrency": "USD",
+          "url": "https://brimline.gumroad.com/l/drivenook-pro",
+          "description": "Unlimited saves per day, billed yearly"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why doesn't Save to Google Drive work in Brave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google's Save to Google Drive signs in through Chrome's built-in Google account, using the Chrome-only chrome.identity.getAuthToken API. Brave doesn't provide that sign-in the same way, so the extension often can't connect to Drive. DriveNook uses the standard Google OAuth web sign-in (chrome.identity.launchWebAuthFlow) instead, which opens a normal Google sign-in window in Brave."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to enable “Allow Google login for extensions” in Brave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. That setting is for extensions that rely on Chrome's account sign-in. DriveNook opens Google's regular sign-in page, so you don't need to change Brave's extension settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can DriveNook see my other files in Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DriveNook asks only for Google's drive.file permission, which covers the files and folders DriveNook itself creates. It cannot read, list or change the rest of your Drive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my page content pass through any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DriveNook has no servers of its own. The page is processed in your browser and uploaded directly to your Google Drive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which formats can I save?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF (a clean, readable article with embedded images), Markdown, and a full-page PNG screenshot. All three are available on the free plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DriveNook free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The free plan includes 10 saves per day with all formats, folder rules and file-name templates. Pro costs $15 per year and removes the daily limit."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../icon.svg" width="36" height="36" alt="DriveNook logo"></a>
+    <div class="name"><a href="../">DriveNook</a></div>
+    <nav><a href="../">Home</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="../privacy.html">Privacy Policy</a></nav>
+  </header>
+  <p class="crumbs"><a href="../">Home</a> › Guides › Save to Google Drive alternative for Brave</p>
+
+  <div class="hero">
+    <div>
+      <h1>A <em>Save to Google Drive alternative</em> that works in Brave</h1>
+      <p class="lead">If Google's Save to Google Drive extension won't sign in or keeps asking you to log in on Brave, DriveNook is a simple replacement. It connects to Google Drive with the standard Google sign-in window, works in Brave and Chrome out of the box, and saves pages as PDF, Markdown or PNG into the folder you choose.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh" data-store="chrome">Add to Chrome / Brave — Free</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="note">Free plan: 10 saves per day, all formats included. Microsoft Edge version coming soon.</p>
+    </div>
+    <img class="shot" src="../privacy-browsers.png" width="1280" height="800" alt="DriveNook works in Chrome and Brave and only sees the files it creates">
+  </div>
+</div>
+
+<section>
+  <div class="wrap prose">
+    <h2>Why Save to Google Drive has a login problem in Brave</h2>
+    <p>Google's Save to Google Drive extension gets its access token through Chrome's built-in Google account sign-in (the <code>chrome.identity.getAuthToken</code> API). That mechanism is tied to Chrome itself. Brave, like other Chromium-based browsers, doesn't offer the same browser-level Google sign-in to extensions, so many Brave users find that the extension keeps showing a sign-in prompt, returns an error, or never finishes connecting. Brave even has a separate “Allow Google login for extensions” setting, and for this extension it often doesn't solve the problem.</p>
+    <p>DriveNook takes a different route. It uses <code>chrome.identity.launchWebAuthFlow</code>, which opens Google's normal OAuth sign-in page in a small window, the same way websites sign you in with Google. Nothing depends on a Chrome profile being signed in, so connecting Google Drive works the same in Brave as it does in Chrome.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Save to Google Drive vs DriveNook</h2>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th></th><th>Google's Save to Google Drive</th><th>DriveNook</th></tr></thead>
+        <tbody>
+          <tr><td>Sign-in</td><td>Chrome's built-in Google account sign-in (<code>getAuthToken</code>), which is unreliable in Brave</td><td>Standard Google OAuth web sign-in (<code>launchWebAuthFlow</code>), works in Brave and Chrome</td></tr>
+          <tr><td>Brave setup</td><td>May need Brave's “Allow Google login for extensions” setting, and can still fail</td><td>Works out of the box, no extra Brave settings</td></tr>
+          <tr><td>Account</td><td>Saves to the Drive of the Google account the browser is signed into</td><td>You choose the Google account in the standard Google sign-in window</td></tr>
+          <tr><td>Google Drive access</td><td>Access to your Drive as granted to Google's own extension</td><td>Only <code>drive.file</code>: access to files and folders DriveNook creates, never your other Drive files</td></tr>
+          <tr><td>Browser access</td><td>Broad host access to all websites (<code>&lt;all_urls&gt;</code>)</td><td>Only the tab you choose to save (<code>activeTab</code>), plus Google APIs</td></tr>
+          <tr><td>Output formats</td><td>Image, HTML, MHTML, Google Doc, PDF via printing</td><td>Clean PDF with embedded images, Markdown, full-page PNG screenshot</td></tr>
+          <tr><td>Folders</td><td>One default folder set in options</td><td>Automatic rules by site, e.g. <code>github.com -&gt; Dev/Docs</code>, or pick a folder per save</td></tr>
+          <tr><td>File names</td><td>Named by the extension</td><td>Your own template, e.g. <code>{date}-{title}</code></td></tr>
+          <tr><td>Gmail threads</td><td>Saves the Gmail page as shown</td><td>Saves the open conversation as a clean PDF or Markdown with senders, dates and attachment names</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Comparison based on the public Chrome Web Store listing and manifest details of Save to Google Drive. Features of third-party products can change.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <img class="shot" src="../hero.png" width="1280" height="800" alt="DriveNook popup saving a web page as PDF into a Google Drive folder">
+    <div class="prose">
+      <h2>Set up DriveNook in Brave</h2>
+      <ol class="steps">
+        <li><strong>Install DriveNook</strong> from the <a href="https://chromewebstore.google.com/detail/ejnlnhlgmjekgpegfmcagldpllkeefgh">Chrome Web Store</a>. Brave installs extensions from the Chrome Web Store.</li>
+        <li><strong>Open Settings</strong> (right-click the DriveNook icon → Options) and click <strong>Connect Google Drive</strong>.</li>
+        <li><strong>Sign in with Google</strong> in the window that opens and allow DriveNook to manage the files it creates. If Google shows “Google hasn't verified this app”, click <em>Advanced</em> → <em>Go to DriveNook</em>.</li>
+        <li><strong>Add folder rules</strong> if you like, for example <code>github.com -&gt; Dev/Docs</code>, and choose a file-name template such as <code>{date}-{title}</code>.</li>
+        <li><strong>Save a page:</strong> click the DriveNook icon, pick PDF, Markdown or Screenshot, and click Save. You can also press <code>Alt+Shift+S</code> or use the right-click menu.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built for privacy</h2>
+    <div class="grid">
+      <div class="card"><h3>Only files it creates</h3><p>With the <code>drive.file</code> permission, DriveNook never sees, lists or changes your other Google Drive files.</p></div>
+      <div class="card"><h3>No third-party servers</h3><p>Pages go straight from your browser to your Google Drive. No DriveNook servers, no analytics, no ads, no tracking.</p></div>
+      <div class="card"><h3>Only the tab you save</h3><p>DriveNook reads a page only when you click Save, use the shortcut or the right-click menu, thanks to <code>activeTab</code>.</p></div>
+    </div>
+    <p style="margin-top:20px"><a href="../privacy.html">Read the Privacy Policy →</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <div class="price">
+      <div class="card"><span class="tag">Free</span><h3 style="margin-top:10px">$0</h3><ul><li>10 saves per day</li><li>PDF, Markdown and PNG</li><li>Folder rules and file-name templates</li></ul></div>
+      <div class="card"><span class="tag">Pro</span><h3 style="margin-top:10px">$15 <span style="font-size:15px;font-weight:500;color:var(--mut)">/ year</span></h3><ul><li>Unlimited saves per day</li><li>All formats: PDF, Markdown and PNG</li><li>Everything in Free, plus all future updates</li><li>Cancel anytime</li><li>Activate with your license key in Settings</li></ul><p style="margin-top:16px"><a class="btn primary" href="https://brimline.gumroad.com/l/drivenook-pro" target="_blank" rel="noopener">Get Pro</a></p><p style="margin-top:10px;font-size:13px;color:var(--mut)">Secure checkout via Gumroad.</p></div>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap prose">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Why doesn't Save to Google Drive work in Brave?</summary><p>Google's Save to Google Drive signs in through Chrome's built-in Google account, using the Chrome-only <code>chrome.identity.getAuthToken</code> API. Brave doesn't provide that sign-in the same way, so the extension often can't connect to Drive. DriveNook uses the standard Google OAuth web sign-in (<code>chrome.identity.launchWebAuthFlow</code>) instead, which opens a normal Google sign-in window in Brave.</p></details>
+      <details><summary>Do I need to enable “Allow Google login for extensions” in Brave?</summary><p>No. That setting is for extensions that rely on Chrome's account sign-in. DriveNook opens Google's regular sign-in page, so you don't need to change Brave's extension settings.</p></details>
+      <details><summary>Can DriveNook see my other files in Google Drive?</summary><p>No. DriveNook asks only for Google's <code>drive.file</code> permission, which covers the files and folders DriveNook itself creates. It cannot read, list or change the rest of your Drive.</p></details>
+      <details><summary>Does my page content pass through any server?</summary><p>No. DriveNook has no servers of its own. The page is processed in your browser and uploaded directly to your Google Drive.</p></details>
+      <details><summary>Which formats can I save?</summary><p>PDF (a clean, readable article with embedded images), Markdown, and a full-page PNG screenshot. All three are available on the free plan.</p></details>
+      <details><summary>Is DriveNook free?</summary><p>Yes. The free plan includes 10 saves per day with all formats, folder rules and file-name templates. Pro costs $15 per year and removes the daily limit.</p></details>
+    </div>
+  </div>
+</section>
+<section id="guides">
+  <div class="wrap">
+    <h2>More guides</h2>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><h3>Save Gmail threads to Google Drive as PDF</h3><p>Archive a whole email conversation as a clean PDF or Markdown file in one click.</p><a class="more" href="../save-gmail-to-google-drive-pdf/">Read the guide →</a></div>
+      <div class="card"><h3>Save web pages as Markdown to Google Drive</h3><p>Clip articles as Markdown, reader-clean PDF or a full-page PNG, filed by site automatically.</p><a class="more" href="../save-webpage-as-markdown-google-drive/">Read the guide →</a></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>DriveNook by Brimline Labs</p>
+    <p><a href="../">Home</a> · <a href="../privacy.html">Privacy Policy</a> · Contact: <a href="mailto:brimlinelabs@gmail.com">brimlinelabs@gmail.com</a></p>
+    <p>Guides: <a href="../save-gmail-to-google-drive-pdf/">Save Gmail threads to Google Drive as PDF</a> · <a href="../save-webpage-as-markdown-google-drive/">Save web pages as Markdown to Google Drive</a></p>
+    <p>DriveNook is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Drive, Gmail and Chrome are trademarks of Google LLC. Brave is a trademark of Brave Software, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
